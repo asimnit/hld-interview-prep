@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="327" viewBox="-30 50 660 490" font-family="Segoe UI, Arial, sans-serif" font-size="14">
+  <defs>
+    <marker id="mg" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4b5563"/></marker>
+    <marker id="ma" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1d4ed8"/></marker>
+    <marker id="mb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker>
+    <marker id="mc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c2410c"/></marker>
+  </defs>
+
+  <rect x="-30" y="50" width="660" height="490" fill="#ffffff"/>
+
+  <!-- the ring -->
+  <circle cx="300" cy="300" r="190" fill="#f9fafb" stroke="#9ca3af" stroke-width="2"/>
+
+  <!-- clockwise arrows along the ring -->
+  <g fill="none" stroke="#4b5563" stroke-width="3" marker-end="url(#mg)">
+    <path d="M449.7 183.0 A190 190 0 0 1 464.5 205.0"/>
+    <path d="M483.5 349.2 A190 190 0 0 1 472.2 380.3"/>
+    <path d="M349.2 483.5 A190 190 0 0 1 316.6 489.3"/>
+    <path d="M172.9 441.2 A190 190 0 0 1 150.3 417.0"/>
+    <path d="M116.5 250.8 A190 190 0 0 1 127.8 219.7"/>
+    <path d="M241.3 119.3 A190 190 0 0 1 267.0 112.9"/>
+  </g>
+
+  <!-- position 0 tick -->
+  <line x1="300" y1="100" x2="300" y2="120" stroke="#111" stroke-width="2"/>
+  <text x="300" y="92" text-anchor="middle" font-weight="600" fill="#111">0 / 99</text>
+
+  <!-- scale labels inside -->
+  <g fill="#6b7280" font-size="12" text-anchor="middle">
+    <text x="300" y="183">0</text>
+    <text x="421" y="304">25</text>
+    <text x="300" y="424">50</text>
+    <text x="179" y="304">75</text>
+  </g>
+
+  <!-- ownership: key walks clockwise to its server (dashed, inside the ring) -->
+  <g fill="none" stroke-width="2.5" stroke-dasharray="6 4">
+    <path d="M346.4 157.3 A150 150 0 0 1 388.2 178.6" stroke="#1d4ed8" marker-end="url(#ma)"/>
+    <path d="M442.7 253.6 A150 150 0 0 1 388.2 421.4" stroke="#15803d" marker-end="url(#mb)"/>
+    <path d="M253.6 442.7 A150 150 0 0 1 157.3 346.4" stroke="#c2410c" marker-end="url(#mc)"/>
+    <path d="M211.8 178.6 A150 150 0 0 1 388.2 178.6" stroke="#1d4ed8" marker-end="url(#ma)"/>
+  </g>
+
+  <!-- keys (small circles) -->
+  <g stroke-width="2">
+    <circle cx="358.7" cy="119.3" r="9" fill="#dbeafe" stroke="#1d4ed8"/>   <!-- P 5  -->
+    <circle cx="480.7" cy="241.3" r="9" fill="#dcfce7" stroke="#15803d"/>   <!-- Q 20 -->
+    <circle cx="241.3" cy="480.7" r="9" fill="#ffedd5" stroke="#c2410c"/>   <!-- R 55 -->
+    <circle cx="188.3" cy="146.3" r="9" fill="#dbeafe" stroke="#1d4ed8"/>   <!-- S 90 -->
+  </g>
+
+  <!-- servers (big circles) -->
+  <g stroke-width="3" font-weight="700" text-anchor="middle" fill="#111">
+    <circle cx="411.7" cy="146.3" r="18" fill="#93c5fd" stroke="#1d4ed8"/><text x="411.7" y="151.5">A</text>
+    <circle cx="411.7" cy="453.7" r="18" fill="#86efac" stroke="#15803d"/><text x="411.7" y="459">B</text>
+    <circle cx="119.3" cy="358.7" r="18" fill="#fdba74" stroke="#c2410c"/><text x="119.3" y="364">C</text>
+  </g>
+
+  <!-- labels -->
+  <g fill="#111">
+    <text x="366" y="97">key P (5)</text>
+    <text x="504" y="237">key Q (20)</text>
+    <text x="241" y="512" text-anchor="middle">key R (55)</text>
+    <text x="173" y="124" text-anchor="end">key S (90)</text>
+    <text x="432" y="120" font-weight="700" fill="#1d4ed8">Server A (10)</text>
+    <text x="432" y="486" font-weight="700" fill="#15803d">Server B (40)</text>
+    <text x="86" y="372" text-anchor="end" font-weight="700" fill="#c2410c">Server C (70)</text>
+  </g>
+
+  <!-- centre -->
+  <g text-anchor="middle" fill="#374151">
+    <text x="300" y="288" font-weight="700" font-size="16">HASH RING</text>
+    <text x="300" y="310">positions 0 to 99</text>
+    <text x="300" y="330" fill="#4b5563">grey arrows = clockwise</text>
+  </g>
+</svg>

@@ -57,16 +57,16 @@ Tick boxes as topics are completed. Each topic gets its own write-up with: conce
 
 | # | Topic | Key points | Done |
 | --- | --- | --- | --- |
-| 2.1 | Load balancers | L4 vs. L7, round robin, least connections, health checks | [ ] |
-| 2.2 | Caching | cache-aside, write-through, write-back, eviction, invalidation | [ ] |
-| 2.3 | CDN | push vs. pull, edge caching, static vs. dynamic content | [ ] |
-| 2.4 | Reverse proxy & API gateway | routing, auth, rate limiting at the edge | [ ] |
-| 2.5 | Message queues & pub/sub | Kafka vs. RabbitMQ vs. SQS, delivery guarantees | [ ] |
-| 2.6 | Object/blob storage | S3-style storage, metadata vs. content | [ ] |
-| 2.7 | Search | inverted index, Elasticsearch basics | [ ] |
-| 2.8 | Rate limiting | token bucket, sliding window, distributed counters | [ ] |
-| 2.9 | Unique ID generation | UUID, Snowflake, ticket servers | [ ] |
-| 2.10 | Consistent hashing | virtual nodes, rebalancing | [ ] |
+| 2.1 | [Load balancers](phase-2-building-blocks/2.1-load-balancers.md) | L4 vs. L7, round robin, least connections, health checks | [x] |
+| 2.2 | [Caching](phase-2-building-blocks/2.2-caching.md) | cache-aside, write-through, write-back, eviction, invalidation | [x] |
+| 2.3 | [CDN](phase-2-building-blocks/2.3-cdn.md) | push vs. pull, edge caching, static vs. dynamic content | [x] |
+| 2.4 | [Reverse proxy & API gateway](phase-2-building-blocks/2.4-reverse-proxy-and-api-gateway.md) | routing, auth, rate limiting at the edge | [x] |
+| 2.5 | [Message queues & pub/sub](phase-2-building-blocks/2.5-message-queues-and-pubsub.md) | Kafka vs. RabbitMQ vs. SQS, delivery guarantees | [x] |
+| 2.6 | [Object/blob storage](phase-2-building-blocks/2.6-object-storage.md) | S3-style storage, metadata vs. content | [x] |
+| 2.7 | [Search](phase-2-building-blocks/2.7-search.md) | inverted index, Elasticsearch basics | [x] |
+| 2.8 | [Rate limiting](phase-2-building-blocks/2.8-rate-limiting.md) | token bucket, sliding window, distributed counters | [x] |
+| 2.9 | [Unique ID generation](phase-2-building-blocks/2.9-unique-id-generation.md) | UUID, Snowflake, ticket servers | [x] |
+| 2.10 | [Consistent hashing](phase-2-building-blocks/2.10-consistent-hashing.md) | virtual nodes, rebalancing | [x] |
 
 **Interview questions:** Cache-aside vs. write-through — when would you pick each? How do you invalidate a cache? At-least-once vs. exactly-once delivery?
 
@@ -74,16 +74,16 @@ Tick boxes as topics are completed. Each topic gets its own write-up with: conce
 
 | # | Topic | Key points | Done |
 | --- | --- | --- | --- |
-| 3.1 | SQL vs. NoSQL | relational, key-value, document, wide-column, graph | [ ] |
-| 3.2 | Data modeling for scale | access patterns, denormalization | [ ] |
-| 3.3 | Indexes | B-tree vs. LSM tree, secondary indexes | [ ] |
-| 3.4 | Replication | leader-follower, multi-leader, leaderless, replication lag | [ ] |
-| 3.5 | Partitioning / sharding | range vs. hash, hot keys, resharding | [ ] |
-| 3.6 | Transactions & isolation | ACID, isolation levels, anomalies | [ ] |
-| 3.7 | Consistency models | strong, eventual, read-your-writes | [ ] |
-| 3.8 | CAP & PACELC | what the trade-off really means in practice | [ ] |
-| 3.9 | **[Senior]** Consensus | Raft/Paxos, leader election, quorums | [ ] |
-| 3.10 | **[Senior]** Distributed transactions | 2PC, Saga, transactional outbox | [ ] |
+| 3.1 | [SQL vs. NoSQL](phase-3-data-and-storage/3.1-sql-vs-nosql.md) | relational, key-value, document, wide-column, graph | [x] |
+| 3.2 | [Data modeling for scale](phase-3-data-and-storage/3.2-data-modeling-for-scale.md) | access patterns, denormalization | [x] |
+| 3.3 | [Indexes](phase-3-data-and-storage/3.3-indexes.md) | B-tree vs. LSM tree, secondary indexes | [x] |
+| 3.4 | [Replication](phase-3-data-and-storage/3.4-replication.md) | leader-follower, multi-leader, leaderless, replication lag | [x] |
+| 3.5 | [Partitioning / sharding](phase-3-data-and-storage/3.5-partitioning-sharding.md) | range vs. hash, hot keys, resharding | [x] |
+| 3.6 | [Transactions & isolation](phase-3-data-and-storage/3.6-transactions-and-isolation.md) | ACID, isolation levels, anomalies | [x] |
+| 3.7 | [Consistency models](phase-3-data-and-storage/3.7-consistency-models.md) | strong, eventual, read-your-writes | [x] |
+| 3.8 | [CAP & PACELC](phase-3-data-and-storage/3.8-cap-and-pacelc.md) | what the trade-off really means in practice | [x] |
+| 3.9 | **[Senior]** [Consensus](phase-3-data-and-storage/3.9-consensus.md) | Raft/Paxos, leader election, quorums | [x] |
+| 3.10 | **[Senior]** [Distributed transactions](phase-3-data-and-storage/3.10-distributed-transactions.md) | 2PC, Saga, transactional outbox | [x] |
 
 **Interview questions:** How would you shard a users table? What happens to reads during replication lag? Why is CAP often misunderstood?
 
@@ -91,12 +91,12 @@ Tick boxes as topics are completed. Each topic gets its own write-up with: conce
 
 | # | Topic | Key points | Done |
 | --- | --- | --- | --- |
-| 4.1 | REST vs. gRPC vs. GraphQL | when each fits | [ ] |
-| 4.2 | API design | pagination, idempotency keys, versioning | [ ] |
-| 4.3 | Real-time communication | polling, long polling, WebSockets, SSE | [ ] |
-| 4.4 | Sync vs. async & event-driven design | events, choreography vs. orchestration | [ ] |
-| 4.5 | Monolith vs. microservices | service boundaries, service discovery | [ ] |
-| 4.6 | **[Senior]** Resilience patterns | timeouts, retries with backoff, circuit breakers, back-pressure | [ ] |
+| 4.1 | [REST vs. gRPC vs. GraphQL](phase-4-communication-and-apis/4.1-rest-vs-grpc-vs-graphql.md) | when each fits | [x] |
+| 4.2 | [API design](phase-4-communication-and-apis/4.2-api-design.md) | pagination, idempotency keys, versioning | [x] |
+| 4.3 | [Real-time communication](phase-4-communication-and-apis/4.3-real-time-communication.md) | polling, long polling, WebSockets, SSE | [x] |
+| 4.4 | [Sync vs. async & event-driven design](phase-4-communication-and-apis/4.4-sync-vs-async-and-event-driven-design.md) | events, choreography vs. orchestration | [x] |
+| 4.5 | [Monolith vs. microservices](phase-4-communication-and-apis/4.5-monolith-vs-microservices.md) | service boundaries, service discovery | [x] |
+| 4.6 | **[Senior]** [Resilience patterns](phase-4-communication-and-apis/4.6-resilience-patterns.md) | timeouts, retries with backoff, circuit breakers, back-pressure | [x] |
 
 **Interview questions:** How do you make a payment API safe to retry? WebSockets vs. SSE for a live scoreboard? When would you *not* split into microservices?
 
@@ -104,13 +104,13 @@ Tick boxes as topics are completed. Each topic gets its own write-up with: conce
 
 | # | Topic | Key points | Done |
 | --- | --- | --- | --- |
-| 5.1 | Fault tolerance | redundancy, failover, graceful degradation | [ ] |
-| 5.2 | Observability | metrics, logs, traces, alerting | [ ] |
-| 5.3 | Authentication & authorization | sessions, JWT, OAuth2 | [ ] |
-| 5.4 | Security basics | encryption in transit/at rest, secrets, abuse prevention | [ ] |
-| 5.5 | **[Senior]** Multi-region & disaster recovery | active-active vs. active-passive, RPO/RTO | [ ] |
-| 5.6 | **[Senior]** Batch vs. stream processing | MapReduce, Spark, Flink, lambda/kappa | [ ] |
-| 5.7 | **[Senior]** Cost & trade-off discussions | build vs. buy, cost of scale | [ ] |
+| 5.1 | [Fault tolerance](phase-5-reliability-operations-security/5.1-fault-tolerance.md) | redundancy, failover, graceful degradation | [x] |
+| 5.2 | [Observability](phase-5-reliability-operations-security/5.2-observability.md) | metrics, logs, traces, alerting | [x] |
+| 5.3 | [Authentication & authorization](phase-5-reliability-operations-security/5.3-authentication-and-authorization.md) | sessions, JWT, OAuth2 | [x] |
+| 5.4 | [Security basics](phase-5-reliability-operations-security/5.4-security-basics.md) | encryption in transit/at rest, secrets, abuse prevention | [x] |
+| 5.5 | **[Senior]** [Multi-region & disaster recovery](phase-5-reliability-operations-security/5.5-multi-region-and-disaster-recovery.md) | active-active vs. active-passive, RPO/RTO | [x] |
+| 5.6 | **[Senior]** [Batch vs. stream processing](phase-5-reliability-operations-security/5.6-batch-vs-stream-processing.md) | MapReduce, Spark, Flink, lambda/kappa | [x] |
+| 5.7 | **[Senior]** [Cost & trade-off discussions](phase-5-reliability-operations-security/5.7-cost-and-trade-off-discussions.md) | build vs. buy, cost of scale | [x] |
 
 ### Phase 6 — Case Studies
 
@@ -209,9 +209,9 @@ Cross-cutting questions asked after most HLD problems:
 | Phase | Topics | Done |
 | --- | --- | --- |
 | 1. Fundamentals | 6 | 6 |
-| 2. Building Blocks | 10 | 0 |
-| 3. Data & Storage | 10 | 0 |
-| 4. Communication & APIs | 6 | 0 |
-| 5. Reliability, Operations & Security | 7 | 0 |
+| 2. Building Blocks | 10 | 10 |
+| 3. Data & Storage | 10 | 10 |
+| 4. Communication & APIs | 6 | 6 |
+| 5. Reliability, Operations & Security | 7 | 7 |
 | 6. Case Studies | 22 | 0 |
-| **Total** | **61** | **6** |
+| **Total** | **61** | **39** |

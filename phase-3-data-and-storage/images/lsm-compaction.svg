@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="420" viewBox="0 0 1000 420" font-family="Segoe UI, Arial, sans-serif" font-size="14"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#374151"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker></defs><rect x="0" y="0" width="1000" height="420" fill="#ffffff"/><rect x="100" y="15" width="210" height="48" rx="8" fill="#f3f4f6" stroke="#6b7280" stroke-width="2"/>
+<text x="205.0" y="45" text-anchor="middle" font-size="14" font-weight="700" fill="#111">OLDER SSTable-1</text>
+<rect x="340" y="15" width="210" height="48" rx="8" fill="#f3f4f6" stroke="#6b7280" stroke-width="2"/>
+<text x="445.0" y="45" text-anchor="middle" font-size="14" font-weight="700" fill="#111">NEWER SSTable-2</text>
+<rect x="610" y="15" width="170" height="48" rx="8" fill="#f3f4f6" stroke="#6b7280" stroke-width="2"/>
+<text x="695.0" y="45" text-anchor="middle" font-size="14" font-weight="700" fill="#111">NEW merged SSTable-3</text>
+<rect x="800" y="15" width="190" height="48" rx="8" fill="#f3f4f6" stroke="#6b7280" stroke-width="2"/>
+<text x="895.0" y="45" text-anchor="middle" font-size="14" font-weight="700" fill="#111">Why</text>
+<text x="45" y="45" text-anchor="middle" font-size="14" font-weight="700" fill="#111">Key</text>
+<text x="45" y="113" text-anchor="middle" font-size="17" font-weight="700" fill="#111">a</text>
+<rect x="100" y="80" width="210" height="54" rx="8" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+<text x="205.0" y="113" text-anchor="middle" font-size="15" font-weight="700" fill="#7f1d1d">a = 1</text>
+<rect x="340" y="80" width="210" height="54" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+<text x="445.0" y="113" text-anchor="middle" font-size="15" font-weight="700" fill="#14532d">a = 9</text>
+<rect x="610" y="80" width="170" height="54" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+<text x="695.0" y="113" text-anchor="middle" font-size="15" font-weight="700" fill="#14532d">a = 9</text>
+<line x1="552" y1="107" x2="608" y2="107" stroke="#15803d" stroke-width="3" marker-end="url(#ag)"/>
+<text x="805" y="104" text-anchor="start" font-size="13" font-weight="400" fill="#111">Newer value wins.</text>
+<text x="805" y="122" text-anchor="start" font-size="13" font-weight="400" fill="#111">The old a=1 is dropped.</text>
+<text x="45" y="183" text-anchor="middle" font-size="17" font-weight="700" fill="#111">c</text>
+<rect x="100" y="150" width="210" height="54" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+<text x="205.0" y="183" text-anchor="middle" font-size="15" font-weight="700" fill="#14532d">c = 3</text>
+<text x="445.0" y="170" text-anchor="middle" font-size="12" font-weight="400" fill="#9ca3af">(not in this file)</text>
+<rect x="610" y="150" width="170" height="54" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+<text x="695.0" y="183" text-anchor="middle" font-size="15" font-weight="700" fill="#14532d">c = 3</text>
+<line x1="312" y1="192" x2="608" y2="192" stroke="#15803d" stroke-width="3" marker-end="url(#ag)"/>
+<text x="805" y="174" text-anchor="start" font-size="13" font-weight="400" fill="#111">Only one version.</text>
+<text x="805" y="192" text-anchor="start" font-size="13" font-weight="400" fill="#111">Kept as it is.</text>
+<text x="45" y="253" text-anchor="middle" font-size="17" font-weight="700" fill="#111">d</text>
+<text x="205.0" y="240" text-anchor="middle" font-size="12" font-weight="400" fill="#9ca3af">(not in this file)</text>
+<rect x="340" y="220" width="210" height="54" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+<text x="445.0" y="253" text-anchor="middle" font-size="15" font-weight="700" fill="#14532d">d = 4</text>
+<rect x="610" y="220" width="170" height="54" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+<text x="695.0" y="253" text-anchor="middle" font-size="15" font-weight="700" fill="#14532d">d = 4</text>
+<line x1="552" y1="247" x2="608" y2="247" stroke="#15803d" stroke-width="3" marker-end="url(#ag)"/>
+<text x="805" y="244" text-anchor="start" font-size="13" font-weight="400" fill="#111">Only one version.</text>
+<text x="805" y="262" text-anchor="start" font-size="13" font-weight="400" fill="#111">Kept as it is.</text>
+<text x="45" y="323" text-anchor="middle" font-size="17" font-weight="700" fill="#111">e</text>
+<rect x="100" y="290" width="210" height="54" rx="8" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+<text x="205.0" y="323" text-anchor="middle" font-size="15" font-weight="700" fill="#7f1d1d">e = 5</text>
+<rect x="340" y="290" width="210" height="54" rx="8" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+<text x="445.0" y="323" text-anchor="middle" font-size="15" font-weight="700" fill="#7f1d1d">e = DELETED</text>
+<rect x="610" y="290" width="170" height="54" rx="8" fill="#ffffff" stroke="#9ca3af" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="695" y="323" text-anchor="middle" font-size="14" font-weight="700" fill="#6b7280">gone</text>
+<text x="805" y="314" text-anchor="start" font-size="13" font-weight="400" fill="#111">The tombstone hides e=5.</text>
+<text x="805" y="332" text-anchor="start" font-size="13" font-weight="400" fill="#111">Both are dropped.</text>
+<text x="500" y="380" text-anchor="middle" font-size="14" font-weight="700" fill="#374151">Input: two sorted files. Output: one sorted file.</text>
+<text x="500" y="402" text-anchor="middle" font-size="13" font-weight="400" fill="#374151">Walk both lists from the top, like merging two sorted lists, in one sequential pass.</text></svg>

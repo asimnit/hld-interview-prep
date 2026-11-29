@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="380" viewBox="0 0 1000 380" font-family="Segoe UI, Arial, sans-serif" font-size="14"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#374151"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker></defs><rect x="0" y="0" width="1000" height="380" fill="#ffffff"/><rect x="15" y="15" width="110" height="62" rx="8" fill="#f3f4f6" stroke="#6b7280" stroke-width="2"/>
+<text x="70.0" y="52" text-anchor="middle" font-size="14" font-weight="700" fill="#111">Lookup</text>
+<rect x="135" y="15" width="200" height="62" rx="8" fill="#f3f4f6" stroke="#6b7280" stroke-width="2"/>
+<text x="235.0" y="40" text-anchor="middle" font-size="14" font-weight="700" fill="#111">1st: MEMTABLE</text>
+<text x="235.0" y="62" text-anchor="middle" font-size="12" font-weight="400" fill="#374151">(empty right now)</text>
+<rect x="345" y="15" width="200" height="62" rx="8" fill="#f3f4f6" stroke="#6b7280" stroke-width="2"/>
+<text x="445.0" y="40" text-anchor="middle" font-size="14" font-weight="700" fill="#111">2nd: SSTable-2 (newer)</text>
+<text x="445.0" y="62" text-anchor="middle" font-size="12" font-weight="400" fill="#374151">a=9  d=4  e=DELETED</text>
+<rect x="555" y="15" width="200" height="62" rx="8" fill="#f3f4f6" stroke="#6b7280" stroke-width="2"/>
+<text x="655.0" y="40" text-anchor="middle" font-size="14" font-weight="700" fill="#111">3rd: SSTable-1 (older)</text>
+<text x="655.0" y="62" text-anchor="middle" font-size="12" font-weight="400" fill="#374151">a=1  c=3  e=5</text>
+<rect x="765" y="15" width="220" height="62" rx="8" fill="#f3f4f6" stroke="#6b7280" stroke-width="2"/>
+<text x="875.0" y="52" text-anchor="middle" font-size="14" font-weight="700" fill="#111">Result</text>
+<text x="500" y="100" text-anchor="middle" font-size="13" font-weight="700" fill="#c2410c">Always check from newest to oldest. Stop at the first answer.</text>
+<rect x="15" y="115" width="110" height="52" rx="8" fill="#f3f4f6" stroke="#6b7280" stroke-width="2"/>
+<text x="70" y="147" text-anchor="middle" font-size="15" font-weight="700" fill="#111">get(a)</text>
+<rect x="135" y="115" width="200" height="52" rx="8" fill="#f3f4f6" stroke="#9ca3af" stroke-width="2.5"/>
+<text x="235.0" y="147" text-anchor="middle" font-size="14" font-weight="400" fill="#6b7280">miss</text>
+<rect x="345" y="115" width="200" height="52" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2.5"/>
+<text x="445.0" y="147" text-anchor="middle" font-size="14" font-weight="700" fill="#14532d">HIT: a = 9</text>
+<rect x="555" y="115" width="200" height="52" rx="8" fill="#ffffff" stroke="#d1d5db" stroke-width="2.5" stroke-dasharray="5 4"/>
+<text x="655.0" y="147" text-anchor="middle" font-size="14" font-weight="400" fill="#9ca3af">not needed</text>
+<rect x="765" y="115" width="220" height="52" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+<text x="875" y="147" text-anchor="middle" font-size="15" font-weight="700" fill="#14532d">9</text>
+<rect x="15" y="177" width="110" height="52" rx="8" fill="#f3f4f6" stroke="#6b7280" stroke-width="2"/>
+<text x="70" y="209" text-anchor="middle" font-size="15" font-weight="700" fill="#111">get(c)</text>
+<rect x="135" y="177" width="200" height="52" rx="8" fill="#f3f4f6" stroke="#9ca3af" stroke-width="2.5"/>
+<text x="235.0" y="209" text-anchor="middle" font-size="14" font-weight="400" fill="#6b7280">miss</text>
+<rect x="345" y="177" width="200" height="52" rx="8" fill="#f3f4f6" stroke="#9ca3af" stroke-width="2.5"/>
+<text x="445.0" y="209" text-anchor="middle" font-size="14" font-weight="400" fill="#6b7280">miss (Bloom: no)</text>
+<rect x="555" y="177" width="200" height="52" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2.5"/>
+<text x="655.0" y="209" text-anchor="middle" font-size="14" font-weight="700" fill="#14532d">HIT: c = 3</text>
+<rect x="765" y="177" width="220" height="52" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+<text x="875" y="209" text-anchor="middle" font-size="15" font-weight="700" fill="#14532d">3</text>
+<rect x="15" y="239" width="110" height="52" rx="8" fill="#f3f4f6" stroke="#6b7280" stroke-width="2"/>
+<text x="70" y="271" text-anchor="middle" font-size="15" font-weight="700" fill="#111">get(e)</text>
+<rect x="135" y="239" width="200" height="52" rx="8" fill="#f3f4f6" stroke="#9ca3af" stroke-width="2.5"/>
+<text x="235.0" y="271" text-anchor="middle" font-size="14" font-weight="400" fill="#6b7280">miss</text>
+<rect x="345" y="239" width="200" height="52" rx="8" fill="#fee2e2" stroke="#b91c1c" stroke-width="2.5"/>
+<text x="445.0" y="271" text-anchor="middle" font-size="14" font-weight="700" fill="#7f1d1d">HIT: tombstone</text>
+<rect x="555" y="239" width="200" height="52" rx="8" fill="#ffffff" stroke="#d1d5db" stroke-width="2.5" stroke-dasharray="5 4"/>
+<text x="655.0" y="271" text-anchor="middle" font-size="14" font-weight="400" fill="#9ca3af">not needed</text>
+<rect x="765" y="239" width="220" height="52" rx="8" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+<text x="875" y="271" text-anchor="middle" font-size="15" font-weight="700" fill="#7f1d1d">not found (deleted)</text>
+<rect x="15" y="301" width="110" height="52" rx="8" fill="#f3f4f6" stroke="#6b7280" stroke-width="2"/>
+<text x="70" y="333" text-anchor="middle" font-size="15" font-weight="700" fill="#111">get(z)</text>
+<rect x="135" y="301" width="200" height="52" rx="8" fill="#f3f4f6" stroke="#9ca3af" stroke-width="2.5"/>
+<text x="235.0" y="333" text-anchor="middle" font-size="14" font-weight="400" fill="#6b7280">miss</text>
+<rect x="345" y="301" width="200" height="52" rx="8" fill="#f3f4f6" stroke="#9ca3af" stroke-width="2.5"/>
+<text x="445.0" y="333" text-anchor="middle" font-size="14" font-weight="400" fill="#6b7280">miss (Bloom: no)</text>
+<rect x="555" y="301" width="200" height="52" rx="8" fill="#f3f4f6" stroke="#9ca3af" stroke-width="2.5"/>
+<text x="655.0" y="333" text-anchor="middle" font-size="14" font-weight="400" fill="#6b7280">miss (Bloom: no)</text>
+<rect x="765" y="301" width="220" height="52" rx="8" fill="#f3f4f6" stroke="#9ca3af" stroke-width="3"/>
+<text x="875" y="333" text-anchor="middle" font-size="15" font-weight="700" fill="#6b7280">not found</text>
+<text x="500" y="372" text-anchor="middle" font-size="13" font-weight="400" fill="#374151">get(a): the old a=1 in SSTable-1 is never even looked at. Newer always wins.</text></svg>
