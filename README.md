@@ -114,7 +114,7 @@ Tick boxes as topics are completed. Each topic gets its own write-up with: conce
 
 ### Phase 6 — Case Studies
 
-A "how to approach HLD case studies" guide (requirements → estimation → API → data model → architecture → deep dive → bottlenecks, plus time management) will open this phase.
+Start with the guide: [How to approach a case study](phase-6-case-studies/6.0-how-to-approach-case-studies.md) (requirements → estimation → API → data model → architecture → deep dive → bottlenecks, plus time management, tools and a self-review checklist).
 
 Attempt each in 45 min before reading the solution.
 
@@ -122,8 +122,8 @@ Attempt each in 45 min before reading the solution.
 
 | # | Problem | Core concepts | Done |
 | --- | --- | --- | --- |
-| 6.1 | URL Shortener | ID generation, read-heavy caching, redirects | [ ] |
-| 6.2 | Pastebin | object storage, expiry, metadata DB | [ ] |
+| 6.1 | [URL Shortener](phase-6-case-studies/6.1-url-shortener.md) | ID generation, read-heavy caching, redirects | [x] |
+| 6.2 | [Pastebin](phase-6-case-studies/6.2-pastebin.md) | object storage, expiry, metadata DB | [x] |
 | 6.3 | Distributed Rate Limiter | token bucket, shared counters, Redis | [ ] |
 | 6.4 | Notification System | queues, fan-out, retries, user preferences | [ ] |
 | 6.5 | Web Crawler | URL frontier, politeness, deduplication | [ ] |
@@ -213,5 +213,5 @@ Cross-cutting questions asked after most HLD problems:
 | 3. Data & Storage | 10 | 10 |
 | 4. Communication & APIs | 6 | 6 |
 | 5. Reliability, Operations & Security | 7 | 7 |
-| 6. Case Studies | 22 | 0 |
-| **Total** | **61** | **39** |
+| 6. Case Studies | 22 | 2 |
+| **Total** | **61** | **41** |
