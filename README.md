@@ -124,16 +124,16 @@ Attempt each in 45 min before reading the solution.
 | --- | --- | --- | --- |
 | 6.1 | [URL Shortener](phase-6-case-studies/6.1-url-shortener.md) | ID generation, read-heavy caching, redirects | [x] |
 | 6.2 | [Pastebin](phase-6-case-studies/6.2-pastebin.md) | object storage, expiry, metadata DB | [x] |
-| 6.3 | Distributed Rate Limiter | token bucket, shared counters, Redis | [ ] |
-| 6.4 | Notification System | queues, fan-out, retries, user preferences | [ ] |
-| 6.5 | Web Crawler | URL frontier, politeness, deduplication | [ ] |
+| 6.3 | [Distributed Rate Limiter](phase-6-case-studies/6.3-distributed-rate-limiter.md) | token bucket, shared counters, Redis | [x] |
+| 6.4 | [Notification System](phase-6-case-studies/6.4-notification-system.md) | queues, fan-out, retries, user preferences | [x] |
+| 6.5 | [Web Crawler](phase-6-case-studies/6.5-web-crawler.md) | URL frontier, politeness, deduplication | [x] |
 
 **Tier 2 — Standard**
 
 | # | Problem | Core concepts | Done |
 | --- | --- | --- | --- |
-| 6.6 | News Feed (Twitter/Facebook) | fan-out on write vs. read, celebrity problem | [ ] |
-| 6.7 | Chat (WhatsApp) | WebSockets, message ordering, delivery receipts, presence | [ ] |
+| 6.6 | [News Feed (Twitter/Facebook)](phase-6-case-studies/6.6-news-feed.md) | fan-out on write vs. read, celebrity problem | [x] |
+| 6.7 | [Chat (WhatsApp)](phase-6-case-studies/6.7-chat-whatsapp.md) | WebSockets, message ordering, delivery receipts, presence | [x] |
 | 6.8 | Photo Sharing (Instagram) | blob storage, CDN, feed generation | [ ] |
 | 6.9 | Video Streaming (YouTube/Netflix) | transcoding pipeline, adaptive bitrate, CDN | [ ] |
 | 6.10 | File Sync (Dropbox/Google Drive) | chunking, deduplication, sync conflicts | [ ] |
@@ -213,5 +213,5 @@ Cross-cutting questions asked after most HLD problems:
 | 3. Data & Storage | 10 | 10 |
 | 4. Communication & APIs | 6 | 6 |
 | 5. Reliability, Operations & Security | 7 | 7 |
-| 6. Case Studies | 22 | 2 |
-| **Total** | **61** | **41** |
+| 6. Case Studies | 22 | 7 |
+| **Total** | **61** | **46** |
