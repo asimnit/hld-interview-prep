@@ -134,10 +134,10 @@ Attempt each in 45 min before reading the solution.
 | --- | --- | --- | --- |
 | 6.6 | [News Feed (Twitter/Facebook)](phase-6-case-studies/6.6-news-feed.md) | fan-out on write vs. read, celebrity problem | [x] |
 | 6.7 | [Chat (WhatsApp)](phase-6-case-studies/6.7-chat-whatsapp.md) | WebSockets, message ordering, delivery receipts, presence | [x] |
-| 6.8 | Photo Sharing (Instagram) | blob storage, CDN, feed generation | [ ] |
-| 6.9 | Video Streaming (YouTube/Netflix) | transcoding pipeline, adaptive bitrate, CDN | [ ] |
-| 6.10 | File Sync (Dropbox/Google Drive) | chunking, deduplication, sync conflicts | [ ] |
-| 6.11 | Search Autocomplete | trie, top-K, offline aggregation | [ ] |
+| 6.8 | [Photo Sharing (Instagram)](phase-6-case-studies/6.8-photo-sharing.md) | blob storage, CDN, feed generation | [x] |
+| 6.9 | [Video Streaming (YouTube/Netflix)](phase-6-case-studies/6.9-video-streaming.md) | transcoding pipeline, adaptive bitrate, CDN | [x] |
+| 6.10 | [File Sync (Dropbox/Google Drive)](phase-6-case-studies/6.10-file-sync.md) | chunking, deduplication, sync conflicts | [x] |
+| 6.11 | [Search Autocomplete](phase-6-case-studies/6.11-search-autocomplete.md) | trie, top-K, offline aggregation | [x] |
 | 6.12 | Ride Hailing (Uber) | geospatial indexing, matching, location updates | [ ] |
 | 6.13 | Ticket Booking (BookMyShow) | seat holds, consistency, high contention | [ ] |
 | 6.14 | E-commerce Flash Sale | inventory contention, queues, oversell prevention | [ ] |
@@ -213,5 +213,5 @@ Cross-cutting questions asked after most HLD problems:
 | 3. Data & Storage | 10 | 10 |
 | 4. Communication & APIs | 6 | 6 |
 | 5. Reliability, Operations & Security | 7 | 7 |
-| 6. Case Studies | 22 | 7 |
-| **Total** | **61** | **46** |
+| 6. Case Studies | 22 | 11 |
+| **Total** | **61** | **50** |

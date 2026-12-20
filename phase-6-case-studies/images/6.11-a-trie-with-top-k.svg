@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1010 470" font-family="Segoe UI, Arial, sans-serif" font-size="14">
+  <defs>
+    <marker id="ar" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#374151"/></marker>
+  </defs>
+  <rect width="1010" height="470" fill="#ffffff"/>
+  <text x="505" y="28" text-anchor="middle" font-size="18" font-weight="bold" fill="#111827">A trie where every node already stores the top 3 for its prefix</text>
+
+  <!-- edges -->
+  <line x1="555" y1="104" x2="305" y2="160" stroke="#6b7280" stroke-width="2" marker-end="url(#ar)"/>
+  <line x1="555" y1="104" x2="805" y2="160" stroke="#6b7280" stroke-width="2" marker-end="url(#ar)"/>
+  <line x1="305" y1="216" x2="105" y2="290" stroke="#6b7280" stroke-width="2" marker-end="url(#ar)"/>
+  <line x1="305" y1="216" x2="305" y2="290" stroke="#6b7280" stroke-width="2" marker-end="url(#ar)"/>
+  <line x1="305" y1="216" x2="505" y2="290" stroke="#6b7280" stroke-width="2" marker-end="url(#ar)"/>
+  <line x1="805" y1="216" x2="705" y2="290" stroke="#6b7280" stroke-width="2" marker-end="url(#ar)"/>
+  <line x1="805" y1="216" x2="905" y2="290" stroke="#6b7280" stroke-width="2" marker-end="url(#ar)"/>
+  <text x="400" y="122" fill="#6b7280" font-size="13">r</text>
+  <text x="702" y="122" fill="#6b7280" font-size="13">e</text>
+  <text x="188" y="250" fill="#6b7280" font-size="13">e</text>
+  <text x="312" y="260" fill="#6b7280" font-size="13">i</text>
+  <text x="424" y="250" fill="#6b7280" font-size="13">u</text>
+  <text x="742" y="250" fill="#6b7280" font-size="13">a</text>
+  <text x="866" y="250" fill="#6b7280" font-size="13">n</text>
+
+  <!-- t -->
+  <rect x="460" y="48" width="190" height="56" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="555" y="68" text-anchor="middle" font-weight="bold" fill="#1d4ed8">"t"</text>
+  <text x="555" y="90" text-anchor="middle" font-size="12" fill="#111827">tree 35, trip 25, true 20</text>
+
+  <!-- tr (highlight) -->
+  <rect x="210" y="160" width="190" height="56" rx="8" fill="#fde68a" stroke="#d97706" stroke-width="3"/>
+  <text x="305" y="180" text-anchor="middle" font-weight="bold" fill="#92400e">"tr"  ← user typed this</text>
+  <text x="305" y="202" text-anchor="middle" font-size="12" fill="#111827">tree 35, trip 25, true 20</text>
+
+  <!-- te -->
+  <rect x="710" y="160" width="190" height="56" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="805" y="180" text-anchor="middle" font-weight="bold" fill="#1d4ed8">"te"</text>
+  <text x="805" y="202" text-anchor="middle" font-size="12" fill="#111827">tea 12, ten 5</text>
+
+  <!-- leaves -->
+  <rect x="10" y="290" width="190" height="56" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="105" y="310" text-anchor="middle" font-weight="bold" fill="#1d4ed8">"tre"</text>
+  <text x="105" y="332" text-anchor="middle" font-size="12" fill="#111827">tree 35</text>
+  <rect x="210" y="290" width="190" height="56" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="305" y="310" text-anchor="middle" font-weight="bold" fill="#1d4ed8">"tri"</text>
+  <text x="305" y="332" text-anchor="middle" font-size="12" fill="#111827">trip 25</text>
+  <rect x="410" y="290" width="190" height="56" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="505" y="310" text-anchor="middle" font-weight="bold" fill="#1d4ed8">"tru"</text>
+  <text x="505" y="332" text-anchor="middle" font-size="12" fill="#111827">true 20</text>
+  <rect x="610" y="290" width="190" height="56" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="705" y="310" text-anchor="middle" font-weight="bold" fill="#1d4ed8">"tea"</text>
+  <text x="705" y="332" text-anchor="middle" font-size="12" fill="#111827">tea 12</text>
+  <rect x="810" y="290" width="190" height="56" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="905" y="310" text-anchor="middle" font-weight="bold" fill="#1d4ed8">"ten"</text>
+  <text x="905" y="332" text-anchor="middle" font-size="12" fill="#111827">ten 5</text>
+
+  <text x="505" y="384" text-anchor="middle" fill="#111827" font-weight="bold">Typing "tr": walk t → tr, return the list stored in that node. Done. Nothing below is searched.</text>
+  <text x="505" y="410" text-anchor="middle" fill="#374151" font-size="13">(try 15 is not in the top 3 of "tr", so it is not stored there. Counts: tree 35, trip 25, true 20, try 15, tea 12, ten 5)</text>
+  <text x="505" y="436" text-anchor="middle" fill="#374151" font-size="13">Without the stored lists, "t" would have to scan every word that starts with t, on every keystroke.</text>
+</svg>

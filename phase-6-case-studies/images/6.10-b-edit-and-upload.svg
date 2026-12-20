@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 640" font-family="Segoe UI, Arial, sans-serif" font-size="14">
+  <defs>
+    <marker id="ar" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#374151"/></marker>
+  </defs>
+  <rect width="920" height="640" fill="#ffffff"/>
+  <text x="460" y="28" text-anchor="middle" font-size="18" font-weight="bold" fill="#111827">Alice edits design.psd: only the changed chunk travels</text>
+
+  <rect x="20" y="44" width="360" height="580" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="200" y="68" text-anchor="middle" font-weight="bold" fill="#1d4ed8">Alice's laptop (the app)</text>
+  <rect x="540" y="44" width="360" height="580" rx="10" fill="#f9fafb" stroke="#6b7280" stroke-width="2"/>
+  <text x="720" y="68" text-anchor="middle" font-weight="bold" fill="#374151">Server</text>
+
+  <!-- step 1 -->
+  <circle cx="44" cy="104" r="13" fill="#2563eb"/><text x="44" y="109" text-anchor="middle" fill="#fff" font-weight="bold">1</text>
+  <text x="66" y="100" fill="#111827" font-weight="bold">File saved → cut into chunks, hash each</text>
+  <rect x="40" y="114" width="100" height="40" rx="6" fill="#dbeafe" stroke="#2563eb"/>
+  <text x="90" y="139" text-anchor="middle" font-family="Consolas, monospace" fill="#111827">c9f1</text>
+  <rect x="150" y="114" width="100" height="40" rx="6" fill="#fecaca" stroke="#dc2626" stroke-width="2"/>
+  <text x="200" y="139" text-anchor="middle" font-family="Consolas, monospace" fill="#991b1b" font-weight="bold">e5d2</text>
+  <rect x="260" y="114" width="100" height="40" rx="6" fill="#dbeafe" stroke="#2563eb"/>
+  <text x="310" y="139" text-anchor="middle" font-family="Consolas, monospace" fill="#111827">77e0</text>
+  <text x="40" y="176" fill="#374151" font-size="13">Local DB (last sync): c9f1, 3ab7, 77e0</text>
+  <text x="40" y="196" fill="#991b1b" font-size="13" font-weight="bold">→ only chunk 2 changed (3ab7 became e5d2)</text>
+  <text x="40" y="216" fill="#374151" font-size="13">No server call needed for this comparison.</text>
+
+  <!-- step 2 -->
+  <circle cx="44" cy="262" r="13" fill="#2563eb"/><text x="44" y="267" text-anchor="middle" fill="#fff" font-weight="bold">2</text>
+  <text x="66" y="258" fill="#111827" font-weight="bold">"Do you have e5d2?"</text>
+  <line x1="362" y1="272" x2="538" y2="272" stroke="#374151" stroke-width="2" marker-end="url(#ar)"/>
+  <text x="450" y="264" text-anchor="middle" font-size="13" fill="#374151">check [e5d2]</text>
+  <line x1="538" y1="300" x2="362" y2="300" stroke="#374151" stroke-width="2" marker-end="url(#ar)"/>
+  <text x="450" y="318" text-anchor="middle" font-size="13" fill="#374151">missing: [e5d2]</text>
+  <rect x="560" y="250" width="320" height="64" rx="6" fill="#e5e7eb" stroke="#6b7280"/>
+  <text x="720" y="276" text-anchor="middle" fill="#111827">Chunk index: looks up the hash.</text>
+  <text x="720" y="298" text-anchor="middle" fill="#111827">e5d2 not found → "missing"</text>
+
+  <!-- step 3 -->
+  <circle cx="44" cy="362" r="13" fill="#2563eb"/><text x="44" y="367" text-anchor="middle" fill="#fff" font-weight="bold">3</text>
+  <text x="66" y="358" fill="#111827" font-weight="bold">Upload only that chunk (4 MB, not 9 MB)</text>
+  <line x1="362" y1="380" x2="538" y2="380" stroke="#374151" stroke-width="2" marker-end="url(#ar)"/>
+  <text x="450" y="372" text-anchor="middle" font-size="13" fill="#374151">PUT chunk e5d2</text>
+  <rect x="560" y="352" width="320" height="66" rx="6" fill="#dcfce7" stroke="#16a34a"/>
+  <text x="720" y="378" text-anchor="middle" fill="#111827">Block service: re-hash the bytes,</text>
+  <text x="720" y="400" text-anchor="middle" fill="#111827">must equal e5d2 → save in object storage</text>
+
+  <!-- step 4 -->
+  <circle cx="44" cy="468" r="13" fill="#2563eb"/><text x="44" y="473" text-anchor="middle" fill="#fff" font-weight="bold">4</text>
+  <text x="66" y="464" fill="#111827" font-weight="bold">Commit: "the file is now this list"</text>
+  <text x="40" y="490" font-family="Consolas, monospace" font-size="12" fill="#374151">file 7001 = [c9f1, e5d2, 77e0]</text>
+  <text x="40" y="508" font-family="Consolas, monospace" font-size="12" fill="#374151">baseVersion = 1 (I started from v1)</text>
+  <line x1="362" y1="490" x2="538" y2="490" stroke="#374151" stroke-width="2" marker-end="url(#ar)"/>
+  <text x="450" y="482" text-anchor="middle" font-size="13" fill="#374151">commit</text>
+  <rect x="560" y="448" width="320" height="100" rx="6" fill="#fef3c7" stroke="#d97706"/>
+  <text x="720" y="470" text-anchor="middle" fill="#111827" font-weight="bold">Metadata DB: one atomic update</text>
+  <text x="720" y="492" text-anchor="middle" fill="#111827" font-size="13">file still at v1? yes ✓</text>
+  <text x="720" y="512" text-anchor="middle" fill="#111827" font-size="13">write version 2 = [c9f1, e5d2, 77e0]</text>
+  <text x="720" y="532" text-anchor="middle" fill="#111827" font-size="13">files row: version = 2</text>
+
+  <!-- step 5 -->
+  <circle cx="44" cy="590" r="13" fill="#2563eb"/><text x="44" y="595" text-anchor="middle" fill="#fff" font-weight="bold">5</text>
+  <text x="66" y="595" fill="#111827" font-weight="bold">Done: local DB now says v2</text>
+  <line x1="538" y1="586" x2="362" y2="586" stroke="#374151" stroke-width="2" marker-end="url(#ar)"/>
+  <text x="450" y="578" text-anchor="middle" font-size="13" fill="#374151">version 2</text>
+  <rect x="560" y="566" width="320" height="40" rx="6" fill="#e5e7eb" stroke="#6b7280"/>
+  <text x="720" y="591" text-anchor="middle" fill="#111827">then pings her other devices (next picture)</text>
+</svg>

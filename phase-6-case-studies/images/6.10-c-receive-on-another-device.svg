@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 600" font-family="Segoe UI, Arial, sans-serif" font-size="14">
+  <defs>
+    <marker id="ar" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#374151"/></marker>
+  </defs>
+  <rect width="920" height="600" fill="#ffffff"/>
+  <text x="460" y="28" text-anchor="middle" font-size="18" font-weight="bold" fill="#111827">Alice's desktop receives the change: download only what's missing</text>
+
+  <rect x="20" y="44" width="360" height="540" rx="10" fill="#f9fafb" stroke="#6b7280" stroke-width="2"/>
+  <text x="200" y="68" text-anchor="middle" font-weight="bold" fill="#374151">Server</text>
+  <rect x="540" y="44" width="360" height="540" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+  <text x="720" y="68" text-anchor="middle" font-weight="bold" fill="#6d28d9">Alice's desktop (has design.psd v1)</text>
+
+  <!-- step 1 -->
+  <circle cx="560" cy="104" r="13" fill="#7c3aed"/><text x="560" y="109" text-anchor="middle" fill="#fff" font-weight="bold">1</text>
+  <rect x="40" y="84" width="320" height="56" rx="6" fill="#e5e7eb" stroke="#6b7280"/>
+  <text x="200" y="108" text-anchor="middle" fill="#111827">Notification server</text>
+  <text x="200" y="128" text-anchor="middle" fill="#111827" font-size="13">(the desktop has an open connection)</text>
+  <line x1="362" y1="112" x2="538" y2="112" stroke="#374151" stroke-width="2" marker-end="url(#ar)"/>
+  <text x="450" y="104" text-anchor="middle" font-size="13" fill="#374151">ping: "something changed"</text>
+  <text x="580" y="160" fill="#374151" font-size="13">The ping holds no data. Just a nudge to go look.</text>
+
+  <!-- step 2 -->
+  <circle cx="560" cy="214" r="13" fill="#7c3aed"/><text x="560" y="219" text-anchor="middle" fill="#fff" font-weight="bold">2</text>
+  <text x="582" y="210" fill="#111827" font-weight="bold">"List my files and versions"</text>
+  <rect x="40" y="192" width="320" height="76" rx="6" fill="#fef3c7" stroke="#d97706"/>
+  <text x="200" y="216" text-anchor="middle" fill="#111827" font-weight="bold">Metadata DB: files</text>
+  <text x="200" y="240" text-anchor="middle" fill="#111827" font-size="13" font-family="Consolas, monospace">/x/design.psd  version 2</text>
+  <text x="200" y="258" text-anchor="middle" fill="#111827" font-size="13" font-family="Consolas, monospace">/x/notes.txt   version 1</text>
+  <line x1="538" y1="230" x2="362" y2="230" stroke="#374151" stroke-width="2" marker-end="url(#ar)"/>
+  <text x="450" y="222" text-anchor="middle" font-size="13" fill="#374151">list files</text>
+  <line x1="362" y1="252" x2="538" y2="252" stroke="#374151" stroke-width="2" marker-end="url(#ar)"/>
+  <text x="450" y="270" text-anchor="middle" font-size="13" fill="#374151">paths + versions</text>
+  <text x="580" y="248" fill="#374151" font-size="13">Local DB: design.psd v1 ≠ v2 → changed</text>
+  <text x="580" y="266" fill="#374151" font-size="13">notes.txt v1 = v1 → skip</text>
+
+  <!-- step 3 -->
+  <circle cx="560" cy="324" r="13" fill="#7c3aed"/><text x="560" y="329" text-anchor="middle" fill="#fff" font-weight="bold">3</text>
+  <text x="582" y="320" fill="#111827" font-weight="bold">"Which chunks make v2?"</text>
+  <rect x="40" y="302" width="320" height="60" rx="6" fill="#fef3c7" stroke="#d97706"/>
+  <text x="200" y="326" text-anchor="middle" fill="#111827" font-weight="bold">Metadata DB: file_versions</text>
+  <text x="200" y="348" text-anchor="middle" fill="#111827" font-size="13" font-family="Consolas, monospace">v2 = [c9f1, e5d2, 77e0]</text>
+  <line x1="538" y1="332" x2="362" y2="332" stroke="#374151" stroke-width="2" marker-end="url(#ar)"/>
+  <text x="450" y="324" text-anchor="middle" font-size="13" fill="#374151">get version 2</text>
+  <line x1="362" y1="352" x2="538" y2="352" stroke="#374151" stroke-width="2" marker-end="url(#ar)"/>
+  <text x="450" y="370" text-anchor="middle" font-size="13" fill="#374151">chunk list</text>
+
+  <!-- step 4 -->
+  <circle cx="560" cy="418" r="13" fill="#7c3aed"/><text x="560" y="423" text-anchor="middle" fill="#fff" font-weight="bold">4</text>
+  <text x="582" y="414" fill="#111827" font-weight="bold">Compare with chunks already on disk</text>
+  <rect x="560" y="430" width="100" height="40" rx="6" fill="#dbeafe" stroke="#2563eb"/>
+  <text x="610" y="448" text-anchor="middle" font-family="Consolas, monospace" fill="#111827">c9f1</text>
+  <text x="610" y="463" text-anchor="middle" font-size="11" fill="#1d4ed8">have it ✓</text>
+  <rect x="670" y="430" width="100" height="40" rx="6" fill="#fecaca" stroke="#dc2626" stroke-width="2"/>
+  <text x="720" y="448" text-anchor="middle" font-family="Consolas, monospace" fill="#991b1b" font-weight="bold">e5d2</text>
+  <text x="720" y="463" text-anchor="middle" font-size="11" fill="#991b1b">missing</text>
+  <rect x="780" y="430" width="100" height="40" rx="6" fill="#dbeafe" stroke="#2563eb"/>
+  <text x="830" y="448" text-anchor="middle" font-family="Consolas, monospace" fill="#111827">77e0</text>
+  <text x="830" y="463" text-anchor="middle" font-size="11" fill="#1d4ed8">have it ✓</text>
+  <rect x="40" y="430" width="320" height="56" rx="6" fill="#dcfce7" stroke="#16a34a"/>
+  <text x="200" y="454" text-anchor="middle" fill="#111827" font-weight="bold">Object storage</text>
+  <text x="200" y="474" text-anchor="middle" fill="#111827" font-size="13">chunks/e5/d2/e5d2…  (4 MB)</text>
+  <line x1="362" y1="500" x2="558" y2="500" stroke="#374151" stroke-width="2" marker-end="url(#ar)"/>
+  <text x="450" y="518" text-anchor="middle" font-size="13" fill="#374151">download ONLY e5d2</text>
+
+  <!-- step 5 -->
+  <circle cx="560" cy="548" r="13" fill="#7c3aed"/><text x="560" y="553" text-anchor="middle" fill="#fff" font-weight="bold">5</text>
+  <text x="582" y="544" fill="#111827" font-weight="bold">Rebuild the file</text>
+  <text x="582" y="564" fill="#374151" font-size="13">c9f1 + e5d2 + 77e0 → temp file → rename over design.psd</text>
+  <text x="582" y="580" fill="#374151" font-size="13">then local DB: design.psd = v2</text>
+</svg>

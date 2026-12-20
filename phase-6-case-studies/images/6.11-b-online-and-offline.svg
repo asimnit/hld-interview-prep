@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 440" font-family="Segoe UI, Arial, sans-serif" font-size="14">
+  <defs>
+    <marker id="ar" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#374151"/></marker>
+  </defs>
+  <rect width="1000" height="440" fill="#ffffff"/>
+  <text x="500" y="28" text-anchor="middle" font-size="18" font-weight="bold" fill="#111827">Two separate paths: answer fast (online), rebuild slowly (offline)</text>
+
+  <!-- online lane -->
+  <rect x="10" y="44" width="980" height="150" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="26" y="68" font-weight="bold" fill="#1d4ed8">ONLINE: every keystroke, must be under 100 ms</text>
+  <rect x="30" y="90" width="180" height="70" rx="8" fill="#dbeafe" stroke="#2563eb"/>
+  <text x="120" y="118" text-anchor="middle" fill="#111827">Browser / app</text>
+  <text x="120" y="138" text-anchor="middle" fill="#111827" font-size="12">types "tr"</text>
+  <rect x="310" y="90" width="180" height="70" rx="8" fill="#e5e7eb" stroke="#6b7280"/>
+  <text x="400" y="118" text-anchor="middle" fill="#111827">Cache / CDN</text>
+  <text x="400" y="138" text-anchor="middle" fill="#111827" font-size="12">"tr" → same for everyone</text>
+  <rect x="590" y="90" width="200" height="70" rx="8" fill="#bbf7d0" stroke="#16a34a"/>
+  <text x="690" y="118" text-anchor="middle" fill="#111827">Suggest servers</text>
+  <text x="690" y="138" text-anchor="middle" fill="#111827" font-size="12">trie in memory (read only)</text>
+  <line x1="212" y1="125" x2="308" y2="125" stroke="#374151" stroke-width="2" marker-end="url(#ar)"/>
+  <line x1="492" y1="125" x2="588" y2="125" stroke="#374151" stroke-width="2" marker-end="url(#ar)"/>
+  <text x="400" y="184" text-anchor="middle" fill="#374151" font-size="13">cache miss goes on to the servers</text>
+  <text x="880" y="118" text-anchor="middle" fill="#111827" font-size="13">returns the stored list:</text>
+  <text x="880" y="140" text-anchor="middle" fill="#111827" font-size="13" font-family="Consolas, monospace">[tree, trip, true]</text>
+
+  <!-- offline lane -->
+  <rect x="10" y="226" width="980" height="196" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="26" y="250" font-weight="bold" fill="#92400e">OFFLINE: every hour or day, can be slow</text>
+  <rect x="30" y="272" width="170" height="70" rx="8" fill="#fde68a" stroke="#d97706"/>
+  <text x="115" y="300" text-anchor="middle" fill="#111827">Search service</text>
+  <text x="115" y="320" text-anchor="middle" fill="#111827" font-size="12">logs each search</text>
+  <rect x="250" y="272" width="170" height="70" rx="8" fill="#fde68a" stroke="#d97706"/>
+  <text x="335" y="300" text-anchor="middle" fill="#111827">Query logs</text>
+  <text x="335" y="320" text-anchor="middle" fill="#111827" font-size="12">"tree", "trip", "tree"…</text>
+  <rect x="470" y="272" width="170" height="70" rx="8" fill="#fde68a" stroke="#d97706"/>
+  <text x="555" y="300" text-anchor="middle" fill="#111827">Count queries</text>
+  <text x="555" y="320" text-anchor="middle" fill="#111827" font-size="12">tree 35, trip 25 …</text>
+  <rect x="690" y="272" width="140" height="70" rx="8" fill="#fde68a" stroke="#d97706"/>
+  <text x="760" y="300" text-anchor="middle" fill="#111827">Build trie</text>
+  <text x="760" y="320" text-anchor="middle" fill="#111827" font-size="12">top 5 per node</text>
+  <rect x="860" y="272" width="120" height="70" rx="8" fill="#fde68a" stroke="#d97706"/>
+  <text x="920" y="300" text-anchor="middle" fill="#111827">Snapshot</text>
+  <text x="920" y="320" text-anchor="middle" fill="#111827" font-size="12">file in storage</text>
+  <line x1="202" y1="307" x2="248" y2="307" stroke="#374151" stroke-width="2" marker-end="url(#ar)"/>
+  <line x1="422" y1="307" x2="468" y2="307" stroke="#374151" stroke-width="2" marker-end="url(#ar)"/>
+  <line x1="642" y1="307" x2="688" y2="307" stroke="#374151" stroke-width="2" marker-end="url(#ar)"/>
+  <line x1="832" y1="307" x2="858" y2="307" stroke="#374151" stroke-width="2" marker-end="url(#ar)"/>
+
+  <!-- snapshot to servers -->
+  <path d="M920 270 L920 232 L690 232 L690 162" fill="none" stroke="#16a34a" stroke-width="2.5" stroke-dasharray="6,4" marker-end="url(#ar)"/>
+  <text x="800" y="224" text-anchor="middle" fill="#166534" font-size="13" font-weight="bold">servers load the new snapshot, then swap</text>
+
+  <text x="500" y="376" text-anchor="middle" fill="#374151" font-size="13">Typing never changes the trie. Only the offline job does. That is why the online side is so simple and fast.</text>
+  <text x="500" y="400" text-anchor="middle" fill="#374151" font-size="13">Cost: new popular searches take up to an hour (or a day) to show up as suggestions.</text>
+</svg>
